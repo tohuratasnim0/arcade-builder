@@ -1,0 +1,138 @@
+/**
+ * Joystick Slider – Frontend Styles.
+ *
+ * @package ArcadeBuilder
+ * @since   1.0.0
+ */
+
+.wp-block-arcb-joystick-slider {
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+	padding-bottom: 40px; // Space for pagination
+
+	// ── Viewport & Track ──
+	.arcb-joystick-slider__viewport {
+		width: 100%;
+		overflow: hidden;
+		touch-action: pan-y; // allow vertical scroll, capture horizontal
+	}
+
+	.arcb-joystick-slider__track {
+		display: flex;
+		flex-wrap: nowrap;
+		width: 100%;
+		transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+		// transform is applied inline via view.js
+	}
+
+	// ── Slides ──
+	.arcb-joystick-slide {
+		flex: 0 0 100%;
+		width: 100%;
+		min-width: 100%;
+		box-sizing: border-box;
+		padding: 20px;
+		transition: transform 0.5s ease, opacity 0.5s ease;
+	}
+
+	// ── Navigation Arrows ──
+	.arcb-joystick-slider__arrow {
+		position: absolute;
+		top: calc(50% - 20px);
+		transform: translateY(-50%);
+		width: 40px;
+		height: 40px;
+		background: rgba(0, 0, 0, 0.5);
+		color: #fff;
+		border: none;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		z-index: 10;
+		transition: background 0.2s, opacity 0.2s;
+
+		&:hover:not(:disabled) {
+			background: rgba(0, 0, 0, 0.8);
+		}
+
+		&:disabled {
+			opacity: 0.3;
+			cursor: not-allowed;
+		}
+
+		&--prev {
+			left: 10px;
+		}
+
+		&--next {
+			right: 10px;
+		}
+	}
+
+	// ── Pagination Dots (Pixel Style) ──
+	.arcb-joystick-slider__pagination {
+		position: absolute;
+		bottom: 10px;
+		left: 0;
+		right: 0;
+		display: flex;
+		justify-content: center;
+		gap: 8px;
+		z-index: 10;
+	}
+
+	.arcb-joystick-slider__dot {
+		width: 12px;
+		height: 12px;
+		padding: 0;
+		background: #ccc;
+		border: 2px solid transparent;
+		border-radius: 0; // Square / pixel look
+		cursor: pointer;
+		transition: background-color 0.2s, transform 0.2s;
+
+		&:hover {
+			background: #999;
+		}
+
+		&.is-active {
+			background: var(--wp--preset--color--primary, #ff0055);
+			transform: scale(1.2);
+		}
+	}
+
+	// ── Premium: 3D Coverflow Effect ──
+	&.arcb-coverflow {
+		.arcb-joystick-slider__viewport {
+			perspective: 1000px;
+			overflow: visible; // allows 3D elements to pop out a bit if needed
+		}
+
+		.arcb-joystick-slider__track {
+			transform-style: preserve-3d;
+		}
+
+		.arcb-joystick-slide {
+			transform-style: preserve-3d;
+			
+			&.is-prev {
+				transform: rotateY(45deg) scale(0.8) translateZ(-100px);
+				opacity: 0.5;
+			}
+			
+			&.is-next {
+				transform: rotateY(-45deg) scale(0.8) translateZ(-100px);
+				opacity: 0.5;
+			}
+			
+			&.is-active {
+				transform: rotateY(0deg) scale(1) translateZ(0);
+				opacity: 1;
+				z-index: 2;
+			}
+		}
+	}
+}

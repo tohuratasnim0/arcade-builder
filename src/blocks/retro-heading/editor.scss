@@ -1,0 +1,37 @@
+/**
+ * Retro Heading – Editor-Only Styles.
+ *
+ * @package ArcadeBuilder
+ * @since   1.0.0
+ */
+
+.wp-block-arcb-retro-heading {
+	// Add a subtle dashed border around the spans in the editor
+	// to make them easier to click and edit when empty.
+	.arcb-retro-heading__primary,
+	.arcb-retro-heading__secondary {
+		min-width: 1em;
+		display: inline-block;
+		
+		&:empty::before {
+			content: "\feff"; // zero-width space
+		}
+	}
+
+	// Editor visual cue for the premium feature
+	&.arcb-animated-gradient {
+		position: relative;
+		
+		&::after {
+			content: "✨ ANIMATED";
+			position: absolute;
+			top: -15px;
+			right: 0;
+			font-size: 9px;
+			font-weight: 600;
+			letter-spacing: 1px;
+			color: #aa00ff;
+			pointer-events: none;
+		}
+	}
+}

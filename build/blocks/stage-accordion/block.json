@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "arcb/stage-accordion",
+  "version": "1.0.0",
+  "title": "Stage Accordion",
+  "category": "arcade-builder",
+  "icon": "list-view",
+  "description": "An interactive accordion with smooth CSS Grid transitions and InnerBlocks support.",
+  "keywords": [
+    "accordion",
+    "toggle",
+    "faq",
+    "expand",
+    "collapse"
+  ],
+  "supports": {
+    "anchor": true,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false,
+    "color": {
+      "background": true,
+      "text": true,
+      "gradients": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "interactivity": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Accordion Title"
+    },
+    "isOpenInitially": {
+      "type": "boolean",
+      "default": false
+    },
+    "enableSearchableFAQ": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "textdomain": "arcade-builder",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "viewScriptModule": "file:./view.js"
+}

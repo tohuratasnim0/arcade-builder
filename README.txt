@@ -17,6 +17,10 @@ Arcade Builder is a collection of premium Gutenberg blocks designed to give you 
 **Included Blocks:**
 
 * **Power Container** — A versatile container block with advanced layout controls, semantic HTML tag selection, spacing, and full color/gradient support.
+* **Retro Heading** — A striking dual-tone heading with text-stroke and animated gradient effects.
+* **Score Counter** — An animated count-up counter triggered on scroll with health-bar progress sync and prefix/suffix support.
+* **Stage Accordion** — An interactive accordion with smooth CSS Grid transitions and InnerBlocks support.
+* **Joystick Slider** — An interactive slider with touch-swipe support, pixel-dot navigation, and a 3D coverflow effect.
 
 **Key Features:**
 

@@ -43,6 +43,9 @@ class Arcade_Builder_Loader {
 	private $blocks = array(
 		'power-container',
 		'score-counter',
+		'retro-heading',
+		'stage-accordion',
+		'joystick-slider',
 	);
 
 	/**

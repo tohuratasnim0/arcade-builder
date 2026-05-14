@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "arcb/joystick-slider",
+	"version": "1.0.0",
+	"title": "Joystick Slider",
+	"category": "arcade-builder",
+	"icon": "slides",
+	"description": "An interactive slider with touch-swipe support, pixel-dot navigation, and a 3D coverflow effect.",
+	"keywords": [ "slider", "carousel", "joystick", "swipe", "gallery" ],
+	"supports": {
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"html": false,
+		"color": {
+			"background": true,
+			"text": true,
+			"gradients": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"interactivity": true
+	},
+	"attributes": {
+		"enableCoverflow": {
+			"type": "boolean",
+			"default": false
+		},
+		"autoPlay": {
+			"type": "boolean",
+			"default": false
+		},
+		"autoPlayDelay": {
+			"type": "number",
+			"default": 3000
+		}
+	},
+	"textdomain": "arcade-builder",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"viewScriptModule": "file:./view.js"
+}

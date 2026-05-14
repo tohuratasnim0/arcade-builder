@@ -1,0 +1,87 @@
+/**
+ * Stage Accordion – Frontend Styles.
+ *
+ * @package ArcadeBuilder
+ * @since   1.0.0
+ */
+
+.wp-block-arcb-stage-accordion {
+	border: 1px solid var(--wp--preset--color--border, #e0e0e0);
+	border-radius: 8px;
+	margin-bottom: 16px;
+	overflow: hidden;
+	background-color: var(--wp--preset--color--background, #ffffff);
+
+	// ── Header (Button) ──
+	.arcb-stage-accordion__header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		width: 100%;
+		padding: 16px 24px;
+		background: none;
+		border: none;
+		cursor: pointer;
+		text-align: left;
+		color: inherit;
+		transition: background-color 0.2s ease;
+
+		&:hover,
+		&:focus-visible {
+			background-color: rgba(0, 0, 0, 0.03);
+			outline-offset: -2px;
+		}
+	}
+
+	.arcb-stage-accordion__title {
+		margin: 0;
+		font-size: 1.125em;
+		font-weight: 600;
+	}
+
+	.arcb-stage-accordion__icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		flex-shrink: 0;
+		margin-left: 16px;
+		transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+		&.is-open {
+			transform: rotate(180deg);
+		}
+	}
+
+	// ── Content Area (CSS Grid Animation) ──
+	// Uses grid-template-rows from 0fr to 1fr for smooth height transition
+	// without needing to calculate pixel heights in JS.
+	.arcb-stage-accordion__content {
+		display: grid;
+		grid-template-rows: 0fr;
+		transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+		
+		&[hidden] {
+			display: none; // Fallback when JS is disabled or during first render if closed
+		}
+	}
+
+	// When open, transition to 1fr
+	&:has(.arcb-stage-accordion__header[aria-expanded="true"]) .arcb-stage-accordion__content,
+	&.is-open .arcb-stage-accordion__content {
+		display: grid; // Ensure it's grid when open
+		grid-template-rows: 1fr;
+	}
+
+	.arcb-stage-accordion__content-inner {
+		min-height: 0; // Required for grid-template-rows animation
+		overflow: hidden; // Required to hide content when 0fr
+		padding: 0 24px;
+		
+		// Add bottom padding only when content is visible to prevent jump
+		// but using a transition trick or just simple padding wrapper.
+		// Since overflow is hidden on this element, padding will animate with the height.
+		padding-bottom: 24px;
+	}
+}

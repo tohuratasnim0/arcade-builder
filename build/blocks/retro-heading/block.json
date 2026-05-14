@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "arcb/retro-heading",
+  "version": "1.0.0",
+  "title": "Retro Heading",
+  "category": "arcade-builder",
+  "icon": "heading",
+  "description": "A striking dual-tone heading with text-stroke and animated gradient effects.",
+  "keywords": [
+    "heading",
+    "title",
+    "retro",
+    "gradient",
+    "stroke"
+  ],
+  "supports": {
+    "anchor": true,
+    "align": [
+      "wide",
+      "full",
+      "center"
+    ],
+    "html": false,
+    "color": {
+      "background": true,
+      "text": true,
+      "gradients": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "fontWeight": true,
+      "fontStyle": true,
+      "textTransform": true,
+      "letterSpacing": true
+    }
+  },
+  "attributes": {
+    "primaryText": {
+      "type": "string",
+      "default": "Retro"
+    },
+    "secondaryText": {
+      "type": "string",
+      "default": "Heading"
+    },
+    "headingLevel": {
+      "type": "number",
+      "default": 2
+    },
+    "strokeWidth": {
+      "type": "number",
+      "default": 0
+    },
+    "strokeColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "enableAnimatedGradient": {
+      "type": "boolean",
+      "default": false
+    },
+    "gradientSpeed": {
+      "type": "number",
+      "default": 3
+    }
+  },
+  "textdomain": "arcade-builder",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

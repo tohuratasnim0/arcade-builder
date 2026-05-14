@@ -1,0 +1,58 @@
+/**
+ * Retro Heading – Frontend Styles.
+ *
+ * @package ArcadeBuilder
+ * @since   1.0.0
+ */
+
+.wp-block-arcb-retro-heading {
+	// Base styles for the dual-tone effect
+	.arcb-retro-heading__primary {
+		color: var(--wp--preset--color--primary, #ff0055); // Fallback to a neon pink
+	}
+
+	.arcb-retro-heading__secondary {
+		color: var(--wp--preset--color--secondary, #00f0ff); // Fallback to a cyan
+	}
+
+	// ── Text Stroke (Outline) ──
+	// Note: Width and Color are applied inline via React attributes, 
+	// but we set a default paint order for better rendering.
+	paint-order: stroke fill;
+
+	// ── Animated Gradient (Premium Hook) ──
+	&.arcb-animated-gradient {
+		// Define the gradient
+		background: linear-gradient(
+			90deg,
+			#ff0055,
+			#ffaa00,
+			#00ffaa,
+			#00aaff,
+			#aa00ff,
+			#ff0055
+		);
+		background-size: 200% auto;
+		
+		// Clip the background to the text
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+
+		// Animation definition
+		animation: arcb-gradient-scroll 3s linear infinite;
+
+		// Override span colors to show gradient
+		.arcb-retro-heading__primary,
+		.arcb-retro-heading__secondary {
+			color: inherit;
+		}
+	}
+}
+
+// Keyframes for the gradient animation
+@keyframes arcb-gradient-scroll {
+	to {
+		background-position: 200% center;
+	}
+}

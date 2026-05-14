@@ -12,3 +12,7 @@
  * Blocks
  */
 import './blocks/power-container';
+import './blocks/score-counter';
+import './blocks/retro-heading';
+import './blocks/stage-accordion';
+import './blocks/joystick-slider';

@@ -1,0 +1,47 @@
+/**
+ * Joystick Slider – Editor-Only Styles.
+ *
+ * @package ArcadeBuilder
+ * @since   1.0.0
+ */
+
+.wp-block-arcb-joystick-slider {
+
+	.arcb-joystick-slider__editor-notice {
+		padding: 8px 12px;
+		background: #f0f0f0;
+		color: #666;
+		font-size: 11px;
+		text-align: center;
+		border-bottom: 1px dashed #ccc;
+	}
+
+	.arcb-joystick-slider__track-editor {
+		display: flex;
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		padding: 20px 0;
+		gap: 20px;
+		
+		// Hide scrollbar for a cleaner editor look, but still scrollable
+		scrollbar-width: thin;
+
+		& > .wp-block {
+			flex: 0 0 calc(100% - 40px);
+			min-width: 250px; // ensure it doesn't get too small in editor
+			border: 1px dashed rgba(0, 0, 0, 0.1);
+			border-radius: 4px;
+			padding: 16px;
+			
+			&.is-selected {
+				border: 1px solid var(--wp-admin-theme-color, #007cba);
+			}
+		}
+	}
+
+	// Disable coverflow effect in the editor so it remains editable easily
+	&.arcb-coverflow .arcb-joystick-slide {
+		transform: none !important;
+		opacity: 1 !important;
+	}
+}

@@ -1,0 +1,33 @@
+/**
+ * Stage Accordion – Editor-Only Styles.
+ *
+ * @package ArcadeBuilder
+ * @since   1.0.0
+ */
+
+.wp-block-arcb-stage-accordion {
+
+	// In the editor, always show the content area so it can be edited,
+	// regardless of the isOpenInitially setting.
+	.arcb-stage-accordion__content {
+		display: block !important; // Override grid for editor reliability
+	}
+	
+	.arcb-stage-accordion__content-inner {
+		padding: 16px 24px 24px;
+		border-top: 1px dashed rgba(0, 0, 0, 0.1);
+	}
+
+	// Make the icon point up or down based on the setting, 
+	// but don't animate in editor since we always show content.
+	&.is-open .arcb-stage-accordion__icon {
+		transform: rotate(180deg);
+	}
+
+	// Outline when selected
+	&.is-selected,
+	&.has-child-selected {
+		outline: 1px solid var(--wp-admin-theme-color, #007cba);
+		outline-offset: -1px;
+	}
+}
