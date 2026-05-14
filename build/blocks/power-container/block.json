@@ -1,0 +1,146 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "arcb/power-container",
+  "version": "1.0.0",
+  "title": "Power Container",
+  "category": "arcade-builder",
+  "icon": "screenoptions",
+  "description": "A versatile container block with Flexbox/Grid layouts, SVG shape dividers, glassmorphism effects, and sticky positioning.",
+  "keywords": [
+    "container",
+    "wrapper",
+    "layout",
+    "section",
+    "group",
+    "flex",
+    "grid"
+  ],
+  "supports": {
+    "anchor": true,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false,
+    "color": {
+      "background": true,
+      "text": true,
+      "gradients": true,
+      "link": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "dimensions": {
+      "minHeight": true
+    },
+    "layout": {
+      "default": {
+        "type": "constrained"
+      },
+      "allowSizingOnChildren": true
+    },
+    "interactivity": true
+  },
+  "attributes": {
+    "tagName": {
+      "type": "string",
+      "default": "div"
+    },
+    "containerWidth": {
+      "type": "string",
+      "default": "full"
+    },
+    "layoutMode": {
+      "type": "string",
+      "default": "default"
+    },
+    "flexDirection": {
+      "type": "string",
+      "default": "row"
+    },
+    "flexWrap": {
+      "type": "string",
+      "default": "nowrap"
+    },
+    "justifyContent": {
+      "type": "string",
+      "default": "flex-start"
+    },
+    "alignItems": {
+      "type": "string",
+      "default": "stretch"
+    },
+    "gridColumns": {
+      "type": "number",
+      "default": 3
+    },
+    "gridGap": {
+      "type": "string",
+      "default": "16px"
+    },
+    "shapeDividerTop": {
+      "type": "string",
+      "default": "none"
+    },
+    "shapeDividerBottom": {
+      "type": "string",
+      "default": "none"
+    },
+    "shapeDividerTopColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "shapeDividerBottomColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "shapeDividerTopHeight": {
+      "type": "number",
+      "default": 60
+    },
+    "shapeDividerBottomHeight": {
+      "type": "number",
+      "default": 60
+    },
+    "shapeDividerTopFlip": {
+      "type": "boolean",
+      "default": false
+    },
+    "shapeDividerBottomFlip": {
+      "type": "boolean",
+      "default": false
+    },
+    "enableGlassmorphism": {
+      "type": "boolean",
+      "default": false
+    },
+    "glassBlur": {
+      "type": "number",
+      "default": 10
+    },
+    "glassOpacity": {
+      "type": "number",
+      "default": 20
+    },
+    "isSticky": {
+      "type": "boolean",
+      "default": false
+    },
+    "stickyOffset": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "textdomain": "arcade-builder",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

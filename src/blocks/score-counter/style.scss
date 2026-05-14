@@ -1,0 +1,78 @@
+/**
+ * Score Counter – Frontend Styles.
+ *
+ * Styles for the counter display, health bar,
+ * and slot machine animation effect.
+ *
+ * @package ArcadeBuilder
+ * @since   1.0.0
+ */
+
+.wp-block-arcb-score-counter {
+	text-align: center;
+
+	// ── Counter Display ──
+	.arcb-score-counter__display {
+		display: flex;
+		align-items: baseline;
+		justify-content: center;
+		gap: 4px;
+		line-height: 1.1;
+	}
+
+	.arcb-score-counter__value {
+		font-variant-numeric: tabular-nums;
+		font-feature-settings: "tnum";
+		font-weight: 700;
+		font-size: 3em;
+		letter-spacing: -0.02em;
+	}
+
+	.arcb-score-counter__prefix,
+	.arcb-score-counter__suffix {
+		font-weight: 500;
+		font-size: 1.2em;
+		opacity: 0.7;
+	}
+
+	// ── Health Bar ──
+	.arcb-score-counter__healthbar {
+		margin-top: 16px;
+		border-radius: 100px;
+		overflow: hidden;
+		position: relative;
+	}
+
+	.arcb-score-counter__healthbar-fill {
+		height: 100%;
+		border-radius: 100px;
+		width: 0%;
+		transition: width 0.1s linear;
+		position: relative;
+
+		// Shine effect on the bar.
+		&::after {
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: linear-gradient(
+				90deg,
+				transparent 0%,
+				rgba(255, 255, 255, 0.3) 50%,
+				transparent 100%
+			);
+			border-radius: inherit;
+		}
+	}
+
+	// ── Slot Machine Effect ──
+	&.arcb-slot-machine {
+		.arcb-score-counter__value {
+			display: inline-block;
+			overflow: hidden;
+		}
+	}
+}

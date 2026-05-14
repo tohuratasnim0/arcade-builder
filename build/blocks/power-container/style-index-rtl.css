@@ -1,0 +1,75 @@
+/*!**************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/blocks/power-container/style.scss ***!
+  \**************************************************************************************************************************************************************************************************************************************************************/
+@charset "UTF-8";
+/**
+ * Power Container – Frontend Styles.
+ *
+ * CSS variable-driven styles applied on both front end and editor.
+ * Layout modes, shape dividers, glassmorphism, and sticky.
+ *
+ * @package ArcadeBuilder
+ * @since   1.0.0
+ */
+.wp-block-arcb-power-container {
+  box-sizing: border-box;
+  position: relative;
+}
+.wp-block-arcb-power-container > *:not(.arcb-shape-divider) {
+  max-width: 100%;
+}
+.wp-block-arcb-power-container.arcade-power-container {
+  width: 100%;
+}
+.wp-block-arcb-power-container.arcb-layout--flex {
+  display: flex;
+}
+.wp-block-arcb-power-container.arcb-layout--flex > *:not(.arcb-shape-divider) {
+  flex-shrink: 0;
+}
+.wp-block-arcb-power-container.arcb-layout--grid {
+  display: grid;
+}
+.wp-block-arcb-power-container .arcb-shape-divider {
+  position: absolute;
+  right: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.wp-block-arcb-power-container .arcb-shape-divider svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wp-block-arcb-power-container .arcb-shape-divider--top {
+  top: 0;
+}
+.wp-block-arcb-power-container .arcb-shape-divider--bottom {
+  bottom: 0;
+}
+.wp-block-arcb-power-container:has(.arcb-shape-divider--top) {
+  padding-top: 60px;
+}
+.wp-block-arcb-power-container:has(.arcb-shape-divider--bottom) {
+  padding-bottom: 60px;
+}
+.wp-block-arcb-power-container.arcb-glass {
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+@supports not (backdrop-filter: blur(10px)) {
+  .wp-block-arcb-power-container.arcb-glass {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+  }
+}
+.wp-block-arcb-power-container.arcb-sticky {
+  z-index: 100;
+  transition: box-shadow 0.3s ease;
+}
+.wp-block-arcb-power-container.arcb-sticky[style*="position: sticky"] {
+  will-change: transform;
+}
